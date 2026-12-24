@@ -31,7 +31,7 @@ jobs:
       - name: 发布安装包
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: 重复提取 v1.1.0
-          body: 去掉标题下方的小字说明，标题加大。
+          tag_name: v1.2.0
+          name: 重复提取 v1.2.0
+          body: 结果区新增「生肖 开/关」开关，关闭后只显示号码，复制也不带生肖。
           files: build/chongfu-tiqu.apk
