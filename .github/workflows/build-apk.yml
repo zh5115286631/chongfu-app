@@ -1,0 +1,37 @@
+name: build-apk
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 拉取应用页面
+        run: |
+          mkdir -p assets
+          curl -fsSL https://raw.githubusercontent.com/zh5115286631/chongfu-tiqu/main/index.html -o assets/index.html
+          ls -l assets
+
+      - name: 编译 APK
+        run: bash build.sh
+
+      - name: 发布安装包
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: 重复提取 v1.0.0
+          body: 两轮取重复，自动带生肖，单双分筛，一键复制。离线可用。
+          files: build/chongfu-tiqu.apk
