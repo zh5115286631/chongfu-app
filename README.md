@@ -14,8 +14,7 @@
 
 ## 安装包在哪里
 
-1. 右侧 **Releases** → `v1.4.0` → 下载 `chongfu-tiqu.apk`
-2. 仓库内直链：`dist/chongfu-tiqu-1.4.apk`（每次构建自动归档，不用进 Releases 也能拿）
+右侧 **Releases** → 最新一版 `v1.4.0` → 下载 `chongfu-tiqu.apk`，手机点开安装。
 
 > 首次安装需在手机上允许「安装未知应用」。云端每次重新构建会重新签名，装过旧版要先卸载。
 
@@ -28,7 +27,7 @@
 3. `aapt2` 编译资源、链接 APK
 4. `javac` 编译 `MainActivity.java`（WebView 加载本地页面）
 5. `d8` 转 dex、`zipalign` 对齐、`apksigner` 签名
-6. 发 Release，并把 apk 归档回仓库 `dist/`
+6. 发 Release（每次构建会刷新同名 tag 的安装包）
 
 ## 文件
 
@@ -38,8 +37,7 @@
 | `src/com/duwo/chongfu/MainActivity.java` | WebView 壳，加载 `file:///android_asset/index.html` |
 | `build.sh` | 命令行打包脚本 |
 | `icon.b64` | 图标（base64 文本，构建时解码为 png） |
-| `.github/workflows/build-apk.yml` | 云端自动构建、发 Release、归档到 dist |
-| `dist/chongfu-tiqu-1.4.apk` | 最新安装包（构建时自动写入） |
+| `.github/workflows/build-apk.yml` | 云端自动构建并发 Release |
 
 ## 注意
 
