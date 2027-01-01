@@ -3,9 +3,6 @@ name: build-apk
 on:
   push:
     branches: [ main ]
-    paths-ignore:
-      - 'dist/**'
-      - 'README.md'
   workflow_dispatch:
 
 permissions:
@@ -50,16 +47,3 @@ jobs:
             一键复制跟着开关走（生肖+号码+家/野+红/蓝/绿），单双筛选和离线可用不变。
             每次重新构建签名会变，装过旧版请先卸载再装。
           files: build/chongfu-tiqu.apk
-
-      - name: 归档安装包到仓库 dist
-        run: |
-          mkdir -p dist
-          cp build/chongfu-tiqu.apk dist/chongfu-tiqu-1.4.apk
-          ls -l dist
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: 归档 v1.4.0 安装包到 dist"
-            git push
-          fi
